@@ -103,16 +103,28 @@ def configure_page_theme() -> None:
             border: 1px solid #CBE0C3;
             border-left: 5px solid #2E7D32;
             border-radius: 10px;
-            padding: 0.85rem 1rem;
+            padding: 0.75rem 0.85rem;
             box-shadow: 0 2px 6px rgba(27, 94, 32, 0.07);
         }
-        [data-testid="stMetricLabel"] {
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricLabel"] p {
             color: #3B5240 !important;
             font-weight: 700 !important;
+            font-size: 0.84rem !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
         }
-        [data-testid="stMetricValue"] {
+        [data-testid="stMetricValue"],
+        [data-testid="stMetricValue"] > div {
             color: #12372A !important;
             font-weight: 800 !important;
+            font-size: 1.45rem !important;
+            line-height: 1.25 !important;
+            white-space: nowrap !important;
+        }
+        [data-testid="stMetricDelta"] {
+            font-size: 0.78rem !important;
         }
 
         /* Botanical Pill Navigation Tabs */
@@ -260,36 +272,62 @@ def render_simulator_tab(
     render_recommendations_and_environment(forecast)
 
 
+def _format_msi_delta(max_msi: float) -> tuple[str, str]:
+    if max_msi <= 0.0:
+        return "✓ No Drought Stress", "off"
+    if max_msi <= 20.0:
+        return f"Mild Deficit ({max_msi:.1f} mm)", "off"
+    return f"+{max_msi:.1f} mm Drought Stress", "inverse"
+
+
+def _format_risk_summary(label: str) -> tuple[str, str]:
+    if "Drought" in label:
+        return "Drought Alert", "inverse"
+    if "Above-Average" in label:
+        return "Above Avg", "normal"
+    if "Below-Average" in label:
+        return "Below Avg", "inverse"
+    return "Stable", "off"
+
+
 def render_kpi_metrics_row(
     forecast: YieldPredictionSummary,
     request: PlotSimulationRequest,
 ) -> None:
+    max_msi = max(forecast.moisture_stress_flowering, forecast.moisture_stress_grainfill)
+    msi_delta, msi_delta_color = _format_msi_delta(max_msi)
+    risk_headline, risk_delta_color = _format_risk_summary(forecast.risk_status_label)
+
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric(
-        "🌿 CatBoost GPU Forecast",
+        "🌿 CatBoost Forecast",
         f"{forecast.catboost_yield_tha:.2f} t/ha",
-        f"{forecast.yield_vs_regional_pct:+.1f}% vs {request.location.country} mean",
+        f"{forecast.yield_vs_regional_pct:+.1f}% vs {request.location.country}",
     )
     c2.metric(
         "🌾 LightGBM Forecast",
         f"{forecast.lightgbm_yield_tha:.2f} t/ha",
         f"Ensemble: {forecast.ensemble_mean_tha:.2f} t/ha",
+        delta_color="off",
     )
     c3.metric(
-        "📏 95% Prediction Interval",
-        f"[{forecast.confidence_interval_low_tha:.2f}, {forecast.confidence_interval_high_tha:.2f}] t/ha",
+        "📏 95% Yield Interval",
+        f"{forecast.confidence_interval_low_tha:.2f}–{forecast.confidence_interval_high_tha:.2f} t/ha",
         "Empirical Bootstrap CI",
+        delta_color="off",
     )
     c4.metric(
-        "💧 Flowering / Grain-Fill MSI",
+        "💧 Moisture Stress (MSI)",
         f"{forecast.moisture_stress_flowering:.1f} / {forecast.moisture_stress_grainfill:.1f} mm",
-        "Eq. 3.5 Water Deficit",
-        delta_color="inverse",
+        msi_delta,
+        delta_color=msi_delta_color,
+        help="Flowering / Grain-Fill Moisture Stress Index (Eq. 3.5). 0.0 mm means rainfall meets crop water demand (no drought stress).",
     )
     c5.metric(
-        "🌤️ Seasonal Risk Outlook",
-        forecast.risk_status_label.split()[0],
+        "🌤️ Seasonal Outlook",
+        risk_headline,
         forecast.risk_status_label,
+        delta_color=risk_delta_color,
     )
 
 
