@@ -1,0 +1,468 @@
+{
+  "status": "SUCCESS",
+  "data_mode": "REAL_8CROPS_50K_SSA",
+  "gpu_accelerated": true,
+  "gpu_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "elapsed_seconds": 325.6,
+  "dataset_summary": {
+    "n_total_plots": 50000,
+    "n_total_columns": 73,
+    "n_crops": 8,
+    "crops": {
+      "Maize": 14717,
+      "Beans_Legumes": 8317,
+      "Rice": 5837,
+      "Sorghum": 5634,
+      "Millet": 5051,
+      "Groundnut_Soybean": 4680,
+      "Wheat": 3023,
+      "Barley": 2741
+    },
+    "n_lsms_isa_plots": 45575,
+    "n_ofra_plots": 4425,
+    "n_countries": 15,
+    "countries": {
+      "Ethiopia": 14124,
+      "Mali": 11974,
+      "Malawi": 6462,
+      "Nigeria": 6382,
+      "Tanzania": 4531,
+      "Uganda": 4445,
+      "Niger": 679,
+      "Rwanda": 354,
+      "Burkina Faso": 324,
+      "Kenya": 268,
+      "Ghana": 171,
+      "Mozambique": 162,
+      "Zambia": 103,
+      "South Africa": 20,
+      "Zimbabwe": 1
+    },
+    "seasons": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "train_split": {
+      "years": "2008-2015",
+      "n_plots": 32709
+    },
+    "val_split": {
+      "years": "2016-2017",
+      "n_plots": 8679
+    },
+    "test_split": {
+      "years": "2018-2021",
+      "n_plots": 8612
+    },
+    "n_features_full": 40,
+    "yield_mean_tha": 1.703,
+    "yield_std_tha": 1.678
+  },
+  "model_performance_30d": {
+    "Baseline 1: Historical Mean": {
+      "rmse": 1.6204,
+      "rmse_ci": [
+        1.5797,
+        1.6637
+      ],
+      "mae": 1.1911,
+      "mae_ci": [
+        1.1677,
+        1.2151
+      ],
+      "r2": -0.0014,
+      "r2_ci": [
+        -0.0038,
+        -0.0002
+      ]
+    },
+    "Baseline 2: Linear Regression (OLS)": {
+      "rmse": 0.7114,
+      "rmse_ci": [
+        0.6965,
+        0.7273
+      ],
+      "mae": 0.5391,
+      "mae_ci": [
+        0.5295,
+        0.549
+      ],
+      "r2": 0.807,
+      "r2_ci": [
+        0.7994,
+        0.8147
+      ]
+    },
+    "Model 1: LightGBM Regressor": {
+      "rmse": 0.5437,
+      "rmse_ci": [
+        0.5278,
+        0.5588
+      ],
+      "mae": 0.3794,
+      "mae_ci": [
+        0.3707,
+        0.3879
+      ],
+      "r2": 0.8872,
+      "r2_ci": [
+        0.8816,
+        0.8938
+      ]
+    },
+    "Model 2: CatBoost Regressor (GPU)": {
+      "rmse": 0.538,
+      "rmse_ci": [
+        0.5216,
+        0.5533
+      ],
+      "mae": 0.3751,
+      "mae_ci": [
+        0.3668,
+        0.3832
+      ],
+      "r2": 0.8896,
+      "r2_ci": [
+        0.8841,
+        0.8958
+      ]
+    }
+  },
+  "lead_time_benchmark": [
+    {
+      "lead_time": "90_days",
+      "days_pre_harvest": 90,
+      "n_features": 22,
+      "catboost_rmse": 0.7576,
+      "catboost_r2": 0.7952,
+      "catboost_mae": 0.5638,
+      "lightgbm_rmse": 0.754,
+      "lightgbm_r2": 0.7971,
+      "lightgbm_mae": 0.5632
+    },
+    {
+      "lead_time": "60_days",
+      "days_pre_harvest": 60,
+      "n_features": 31,
+      "catboost_rmse": 0.5606,
+      "catboost_r2": 0.8879,
+      "catboost_mae": 0.3999,
+      "lightgbm_rmse": 0.5655,
+      "lightgbm_r2": 0.8859,
+      "lightgbm_mae": 0.4012
+    },
+    {
+      "lead_time": "30_days",
+      "days_pre_harvest": 30,
+      "n_features": 40,
+      "catboost_rmse": 0.5465,
+      "catboost_r2": 0.8934,
+      "catboost_mae": 0.385,
+      "lightgbm_rmse": 0.5529,
+      "lightgbm_r2": 0.8909,
+      "lightgbm_mae": 0.3907
+    }
+  ],
+  "shap_importance_catboost": [
+    {
+      "feature": "ndvi_flowering",
+      "mean_abs_shap": 0.531
+    },
+    {
+      "feature": "evi_early",
+      "mean_abs_shap": 0.3908
+    },
+    {
+      "feature": "sm_flowering",
+      "mean_abs_shap": 0.194
+    },
+    {
+      "feature": "ndvi_grainfill",
+      "mean_abs_shap": 0.1767
+    },
+    {
+      "feature": "sm_early",
+      "mean_abs_shap": 0.1499
+    },
+    {
+      "feature": "evi_flowering",
+      "mean_abs_shap": 0.1449
+    },
+    {
+      "feature": "ndvi_early",
+      "mean_abs_shap": 0.1364
+    },
+    {
+      "feature": "ndvi_delta_senescence",
+      "mean_abs_shap": 0.0699
+    },
+    {
+      "feature": "crop_type",
+      "mean_abs_shap": 0.0519
+    },
+    {
+      "feature": "sm_grainfill",
+      "mean_abs_shap": 0.0475
+    },
+    {
+      "feature": "precip_early",
+      "mean_abs_shap": 0.0423
+    },
+    {
+      "feature": "ndvi_delta_vegetative",
+      "mean_abs_shap": 0.0407
+    }
+  ],
+  "shap_importance_lightgbm": [
+    {
+      "feature": "ndvi_flowering",
+      "mean_abs_shap": 0.6666
+    },
+    {
+      "feature": "evi_early",
+      "mean_abs_shap": 0.3694
+    },
+    {
+      "feature": "ndvi_grainfill",
+      "mean_abs_shap": 0.2069
+    },
+    {
+      "feature": "sm_flowering",
+      "mean_abs_shap": 0.177
+    },
+    {
+      "feature": "sm_early",
+      "mean_abs_shap": 0.1303
+    },
+    {
+      "feature": "crop_type",
+      "mean_abs_shap": 0.0684
+    },
+    {
+      "feature": "sm_grainfill",
+      "mean_abs_shap": 0.0617
+    },
+    {
+      "feature": "ndvi_early",
+      "mean_abs_shap": 0.0473
+    },
+    {
+      "feature": "ndvi_delta_vegetative",
+      "mean_abs_shap": 0.0473
+    },
+    {
+      "feature": "ndvi_delta_senescence",
+      "mean_abs_shap": 0.0422
+    },
+    {
+      "feature": "precip_early",
+      "mean_abs_shap": 0.0372
+    },
+    {
+      "feature": "evi_flowering",
+      "mean_abs_shap": 0.0346
+    }
+  ],
+  "agronomic_face_validity": {
+    "passed": true,
+    "verified_drivers": [
+      "ndvi_flowering",
+      "sm_flowering",
+      "ndvi_grainfill",
+      "evi_flowering"
+    ]
+  },
+  "subgroup_equity": {
+    "by_crop": [
+      {
+        "subgroup": "Maize",
+        "n_plots": 2790,
+        "mean_yield_tha": 2.097,
+        "rmse": 0.596,
+        "mae": 0.418,
+        "r2": 0.898,
+        "mean_bias": 0.031
+      },
+      {
+        "subgroup": "Groundnut_Soybean",
+        "n_plots": 1375,
+        "mean_yield_tha": 1.134,
+        "rmse": 0.502,
+        "mae": 0.33,
+        "r2": 0.798,
+        "mean_bias": -0.007
+      },
+      {
+        "subgroup": "Beans_Legumes",
+        "n_plots": 1269,
+        "mean_yield_tha": 1.387,
+        "rmse": 0.458,
+        "mae": 0.329,
+        "r2": 0.889,
+        "mean_bias": 0.023
+      },
+      {
+        "subgroup": "Sorghum",
+        "n_plots": 870,
+        "mean_yield_tha": 1.494,
+        "rmse": 0.53,
+        "mae": 0.354,
+        "r2": 0.873,
+        "mean_bias": -0.011
+      },
+      {
+        "subgroup": "Wheat",
+        "n_plots": 730,
+        "mean_yield_tha": 1.919,
+        "rmse": 0.535,
+        "mae": 0.393,
+        "r2": 0.839,
+        "mean_bias": -0.049
+      },
+      {
+        "subgroup": "Barley",
+        "n_plots": 627,
+        "mean_yield_tha": 1.873,
+        "rmse": 0.497,
+        "mae": 0.37,
+        "r2": 0.89,
+        "mean_bias": -0.059
+      },
+      {
+        "subgroup": "Rice",
+        "n_plots": 494,
+        "mean_yield_tha": 2.44,
+        "rmse": 0.608,
+        "mae": 0.434,
+        "r2": 0.898,
+        "mean_bias": 0.026
+      },
+      {
+        "subgroup": "Millet",
+        "n_plots": 457,
+        "mean_yield_tha": 1.484,
+        "rmse": 0.464,
+        "mae": 0.334,
+        "r2": 0.892,
+        "mean_bias": 0.046
+      }
+    ],
+    "by_aez": [
+      {
+        "subgroup": "Highland",
+        "n_plots": 3901,
+        "mean_yield_tha": 1.797,
+        "rmse": 0.527,
+        "mae": 0.382,
+        "r2": 0.876,
+        "mean_bias": -0.011
+      },
+      {
+        "subgroup": "Semi-Arid",
+        "n_plots": 3072,
+        "mean_yield_tha": 1.442,
+        "rmse": 0.498,
+        "mae": 0.341,
+        "r2": 0.887,
+        "mean_bias": 0.021
+      },
+      {
+        "subgroup": "Sub-Humid",
+        "n_plots": 1587,
+        "mean_yield_tha": 2.064,
+        "rmse": 0.611,
+        "mae": 0.411,
+        "r2": 0.903,
+        "mean_bias": 0.015
+      },
+      {
+        "subgroup": "Humid",
+        "n_plots": 52,
+        "mean_yield_tha": 4.085,
+        "rmse": 1.015,
+        "mae": 0.767,
+        "r2": 0.801,
+        "mean_bias": 0.297
+      }
+    ],
+    "by_variety": [
+      {
+        "subgroup": "Traditional_Local",
+        "n_plots": 4365,
+        "mean_yield_tha": 1.543,
+        "rmse": 0.521,
+        "mae": 0.36,
+        "r2": 0.888,
+        "mean_bias": 0.007
+      },
+      {
+        "subgroup": "Improved_OPV",
+        "n_plots": 2537,
+        "mean_yield_tha": 1.876,
+        "rmse": 0.54,
+        "mae": 0.38,
+        "r2": 0.887,
+        "mean_bias": 0.003
+      },
+      {
+        "subgroup": "Improved_Hybrid",
+        "n_plots": 1710,
+        "mean_yield_tha": 2.006,
+        "rmse": 0.576,
+        "mae": 0.406,
+        "r2": 0.89,
+        "mean_bias": 0.01
+      }
+    ],
+    "by_country": [
+      {
+        "subgroup": "Ethiopia",
+        "n_plots": 3856,
+        "mean_yield_tha": 1.833,
+        "rmse": 0.538,
+        "mae": 0.387,
+        "r2": 0.875,
+        "mean_bias": -0.015
+      },
+      {
+        "subgroup": "Nigeria",
+        "n_plots": 1758,
+        "mean_yield_tha": 2.28,
+        "rmse": 0.636,
+        "mae": 0.435,
+        "r2": 0.904,
+        "mean_bias": 0.021
+      },
+      {
+        "subgroup": "Malawi",
+        "n_plots": 1619,
+        "mean_yield_tha": 1.41,
+        "rmse": 0.442,
+        "mae": 0.32,
+        "r2": 0.903,
+        "mean_bias": 0.055
+      },
+      {
+        "subgroup": "Mali",
+        "n_plots": 1372,
+        "mean_yield_tha": 1.134,
+        "rmse": 0.501,
+        "mae": 0.33,
+        "r2": 0.799,
+        "mean_bias": -0.008
+      }
+    ]
+  }
+}

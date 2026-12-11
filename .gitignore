@@ -1,0 +1,19 @@
+# Local environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+.agents/
+
+# Non-dashboard reports, slides, and pilot archives
+reports/
+pilot/
+*.pptx
+*.docx
+
+# Large raw/non-runtime outputs (keep engineered 50k CSV, models, report JSON, figures)
+outputs/data/real_ssa_8crops_50k_data.csv
+outputs/data/held_out_test_predictions.csv
+outputs/models/lightgbm_30d.pkl
