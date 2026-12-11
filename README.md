@@ -4,7 +4,8 @@
 **Project**: DSA 3900 - Applied Data Science Project  
 **Supervisor**: Dr. Gabriel Otieno  
 **Topic**: Predictive Modeling and Machine Learning for Crop Yield Optimization in Precision Agriculture  
-**Hardware Acceleration**: NVIDIA GeForce RTX 5060 Laptop GPU (`task_type="GPU"`, CUDA Tree Learner & Native GPU TreeSHAP)
+**Hardware Acceleration**: NVIDIA GeForce RTX 5060 Laptop GPU (`task_type="GPU"`, CUDA Tree Learner & Native GPU TreeSHAP)  
+**Live Dashboard**: [https://cropyielddashboard-ix9koo4b6czenlmec7wmqr.streamlit.app/](https://cropyielddashboard-ix9koo4b6czenlmec7wmqr.streamlit.app/)
 
 ---
 
@@ -16,7 +17,12 @@ This repository contains the complete multi-source empirical machine learning pi
 
 ## Launching the Live Interactive Dashboard
 
-Double-click **[run_dashboard.bat](file:///C:/Users/HP/Desktop/crop_yield_model/run_dashboard.bat)** or run:
+### Cloud Deployment (Live)
+Open the deployed dashboard directly on Streamlit Community Cloud:
+- **Live URL:** [https://cropyielddashboard-ix9koo4b6czenlmec7wmqr.streamlit.app/](https://cropyielddashboard-ix9koo4b6czenlmec7wmqr.streamlit.app/)
+
+### Running Locally
+Double-click **[run_dashboard.bat](run_dashboard.bat)** or run:
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard_app.py --server.port 8501
 ```
